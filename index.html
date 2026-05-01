@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Maa ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    overflow-x:hidden;
+    background:linear-gradient(135deg,#14001f,#24003b,#3b0b4f);
+    color:white;
+}
+
+/* ================= HEARTS ================= */
+
+.hearts-container{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:1;
+}
+
+.hearts-container span{
+    position:absolute;
+    animation:floatHeart 10s linear infinite;
+    opacity:.8;
+}
+
+@keyframes floatHeart{
+    0%{
+        transform:translateY(100vh) scale(.5);
+        opacity:0;
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.3);
+        opacity:1;
+    }
+}
+
+/* ================= CURSOR ================= */
+
+.cursor-glow{
+    width:20px;
+    height:20px;
+    background:rgba(255,192,203,.6);
+    border-radius:50%;
+    position:fixed;
+    pointer-events:none;
+    z-index:9999;
+    filter:blur(10px);
+}
+
+/* ================= COMMON ================= */
+
+section{
+    min-height:100vh;
+    padding:90px 8%;
+    position:relative;
+    z-index:2;
+}
+
+.main-btn{
+    margin-top:40px;
+    padding:15px 40px;
+    border:none;
+    border-radius:50px;
+    background:rgba(255,255,255,.12);
+    color:white;
+    font-size:1rem;
+    cursor:pointer;
+    backdrop-filter:blur(10px);
+    transition:.4s;
+    box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+.main-btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px hotpink;
+}
+
+.section-title{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:60px;
+    text-shadow:0 0 20px pink;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.typing-text{
+    font-size:5rem;
+    text-shadow:0 0 25px pink;
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px pink;
+    }
+    to{
+        text-shadow:0 0 35px hotpink;
+    }
+}
+
+.subtitle{
+    margin-top:20px;
+    font-size:1.3rem;
+    opacity:0;
+    animation:fadeIn 3s forwards;
+    animation-delay:2s;
+}
+
+@keyframes fadeIn{
+    to{
+        opacity:1;
+    }
+}
+
+.balloons span{
+    position:absolute;
+    bottom:-100px;
+    width:60px;
+    height:80px;
+    border-radius:50%;
+    animation:balloon 10s infinite;
+}
+
+.balloons span:nth-child(1){
+    left:10%;
+    background:pink;
+}
+
+.balloons span:nth-child(2){
+    left:30%;
+    background:gold;
+}
+
+.balloons span:nth-child(3){
+    left:50%;
+    background:hotpink;
+}
+
+.balloons span:nth-child(4){
+    left:70%;
+    background:purple;
+}
+
+.balloons span:nth-child(5){
+    left:90%;
+    background:red;
+}
+
+@keyframes balloon{
+    0%{
+        transform:translateY(0);
+    }
+    100%{
+        transform:translateY(-120vh);
+    }
+}
+
+/* ================= GALLERY ================= */
+
+.memory-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+}
+
+.memory-card{
+    overflow:hidden;
+    border-radius:25px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    padding:10px;
+    transition:.5s;
+    animation:fadeUp 1s ease forwards;
+}
+
+.memory-card:hover{
+    transform:scale(1.05) rotate(2deg);
+}
+
+.memory-card img{
+    width:100%;
+    height:100%;
+    border-radius:20px;
+    object-fit:cover;
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(60px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= GAME ================= */
+
+.choose-text{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:1.2rem;
+}
+
+.cards-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:40px;
+}
+
+.person-card{
+    width:300px;
+    background:rgba(255,255,255,.08);
+    border-radius:25px;
+    overflow:hidden;
+    cursor:pointer;
+    transition:.4s;
+    backdrop-filter:blur(10px);
+}
+
+.person-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 0 25px hotpink;
+}
+
+.person-card img{
+    width:100%;
+    height:350px;
+    object-fit:cover;
+}
+
+.person-card h3{
+    text-align:center;
+    padding:20px;
+}
+
+/* ================= POPUP ================= */
+
+.popup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.8);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.popup-content{
+    width:90%;
+    max-width:500px;
+    background:white;
+    color:#111;
+    padding:40px;
+    border-radius:25px;
+    text-align:center;
+    position:relative;
+    animation:popup .4s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(.5);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+.close{
+    position:absolute;
+    top:10px;
+    right:20px;
+    font-size:2rem;
+    cursor:pointer;
+}
+
+/* ================= ANSWER ================= */
+
+.answer{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+}
+
+.answer-title{
+    font-size:2.5rem;
+}
+
+.big-answer{
+    font-size:4rem;
+    margin-top:30px;
+    color:pink;
+    text-shadow:0 0 20px hotpink;
+}
+
+.papa-line{
+    margin-top:20px;
+    font-size:1.5rem;
+}
+
+/* ================= GIFTS ================= */
+
+.gift-container{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:40px;
+}
+
+.gift-box{
+    width:160px;
+    height:160px;
+    background:rgba(255,255,255,.1);
+    border-radius:25px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:5rem;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.gift-box:hover{
+    transform:scale(1.1) rotate(5deg);
+}
+
+.gift-reveal-card{
+    margin:50px auto;
+    max-width:700px;
+    background:rgba(255,255,255,.08);
+    padding:30px;
+    border-radius:25px;
+    text-align:center;
+}
+
+.gift-reveal-card img{
+    width:250px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+/* ================= FINAL ================= */
+
+.final{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.final-content h1{
+    font-size:5rem;
+    color:pink;
+}
+
+.final-content p{
+    margin-top:20px;
+    font-size:1.3rem;
+}
+
+.final-content h2{
+    margin-top:40px;
+    font-size:3rem;
+}
+
+.final-photo{
+    width:350px;
+    border-radius:30px;
+    margin-top:40px;
+    box-shadow:0 0 30px hotpink;
+}
+
+.final-content h3{
+    margin-top:30px;
+    font-size:2rem;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.typing-text{
+    font-size:2.8rem;
+}
+
+.section-title{
+    font-size:2rem;
+}
+
+.big-answer{
+    font-size:2.5rem;
+}
+
+.final-content h1{
+    font-size:3rem;
+}
+
+.final-photo{
+    width:90%;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="cursor-glow"></div>
+
+<div class="hearts-container"></div>
+
+<!-- ================= HERO ================= -->
+
+<section class="hero">
+
+<div class="hero-content">
+
+<h1 class="typing-text">
+Happy Birthday Maa ❤️
+</h1>
+
+<p class="subtitle">
+A small surprise made with lots of love...
+</p>
+
+<button class="main-btn" onclick="scrollToSection('gallery')">
+Begin Your Surprise ✨
+</button>
+
+</div>
+
+<div class="balloons">
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+<span></span>
+</div>
+
+</section>
+
+<!-- ================= GALLERY ================= -->
+
+<section id="gallery">
+
+<h2 class="section-title">
+Beautiful Memories ❤️
+</h2>
+
+<div class="memory-grid">
+
+<!-- PUT ALL YOUR ZIP PHOTOS HERE -->
+
+<div class="memory-card"><img src="photos/memory1.jpg"></div>
+<div class="memory-card"><img src="photos/memory2.jpg"></div>
+<div class="memory-card"><img src="photos/memory7.jpg"></div>
+<div class="memory-card"><img src="photos/memory4.jpg"></div>
+<div class="memory-card"><img src="photos/memory5.jpg"></div>
+<div class="memory-card"><img src="photos/memory6.jpg"></div>
+<div class="memory-card"><img src="photos/memory3.jpg"></div>
+<div class="memory-card"><img src="photos/memory8.jpg"></div>
+<div class="memory-card"><img src="photos/memory9.jpg"></div>
+<div class="memory-card"><img src="photos/memory10.jpg"></div>
+<div class="memory-card"><img src="photos/memory11.jpg"></div>
+<div class="memory-card"><img src="photos/memory12.jpg"></div>
+
+</div>
+
+<div style="text-align:center;">
+<button class="main-btn" onclick="scrollToSection('game')">
+Next Surprise ✨
+</button>
+</div>
+
+</section>
+
+<!-- ================= GAME ================= -->
+
+<section id="game">
+
+<h2 class="section-title">
+Who Loves You The Most? 😄❤️
+</h2>
+
+<p class="choose-text">
+Choose Carefully...
+</p>
+
+<div class="cards-container">
+
+<div class="person-card"
+onclick="showPopup('YES DEFINITELY ❤️ <br><br> But this is NOT the correct answer 😄')">
+
+<img src="photos/arnav.jpg">
+
+<h3>ARNAV</h3>
+
+</div>
+
+<div class="person-card"
+onclick="showPopup('Wrong Answer 😄❤️')">
+
+<img src="photos/navya.jpg">
+
+<h3>NAVYA</h3>
+
+</div>
+
+<div class="person-card"
+onclick="showPopup('Wrong Answer 😄❤️')">
+
+<img src="photos/prachi.jpg">
+
+<h3>PRACHI</h3>
+
+</div>
+
+</div>
+
+<div style="text-align:center;">
+<button class="main-btn" onclick="scrollToSection('answer')">
+See Correct Answer ❤️
+</button>
+</div>
+
+</section>
+
+<!-- ================= POPUP ================= -->
+
+<div class="popup" id="popup">
+
+<div class="popup-content">
+
+<span class="close" onclick="closePopup()">×</span>
+
+<p id="popupText"></p>
+
+</div>
+
+</div>
+
+<!-- ================= ANSWER ================= -->
+
+<section id="answer" class="answer">
+
+<h2 class="answer-title">
+The Correct Answer Is...
+</h2>
+
+<h1 class="big-answer">
+We ALL Love You The Most ❤️
+</h1>
+
+<p class="papa-line">
+And definitely Papa loves you the most 😄❤️
+</p>
+
+<button class="main-btn" onclick="scrollToSection('gifts')">
+Open Your Gifts 🎁
+</button>
+
+</section>
+
+<!-- ================= GIFTS ================= -->
+
+<!-- ================= GIFTS ================= -->
+
+<section id="gifts">
+
+<h2 class="section-title">
+Open Your Birthday Gifts 🎁
+</h2>
+
+<div class="gift-container">
+
+<div class="gift-box"
+onclick="openGift(
+this,
+'ARNAV',
+'photos/arnav.jpg',
+`Happy Birthday Maa ❤️
+
+Ye ek chhota sa gift tha aapke liye, I hope aapko pasand aaya hoga.
+
+Jaise maine bataya tha, aaj hamare college mein bhi aapke birthday celebration ke liye special dinner bana tha, aur surprisingly bahut accha tha.
+
+Us khane ko kha kar ekdum ghar ki yaad aa gayi aur aapke haath ke khane ki bhi.
+
+Aap har choti cheez mein itna pyaar daal deti ho ki ghar se door rehkar uski value aur zyada samajh aati hai.
+
+Thank you for everything Maa, for your love, care, and support.
+
+I love you so much ❤️`
+)">
+🎁
+</div>
+
+<div class="gift-box"
+onclick="openGift(
+this,
+'NAVYA',
+'photos/gift-navya.jpg',
+`Happy Birthday Mumma! ❤️
+
+Aapne mujhe life mein bahut kuch sikhaya hai, aur un sab mein se sabse special cooking hai, kyunki aaj wahi cheez mujhe sabse zyada kaam aa rahi hai.
+
+Jab bhi main kuch accha banati hoon, mujhe aapki yaad aur aapki sikhayi hui har choti baat yaad aati hai.
+
+Log hamesha bolte hain ki hum dono ek jaise dikhte hain, aur sach kahun toh mujhe isse zyada khushi kisi aur baat se nahi hoti.
+
+Aap sirf meri mumma nahi, meri biggest inspiration aur meri strongest support ho.
+
+Thank you for always loving me unconditionally.
+
+I love you so much Mumma! 💖`
+)">
+🎁
+</div>
+
+<div class="gift-box"
+onclick="openGift(
+this,
+'PRACHI',
+'photos/gift-prachi.jpg',
+`Chachi = Crazy + Joyful + Full Entertainment 😂🔥
+
+Aaj kal Chachi se better roast master koi nahi…
+
+Sabki class lag jaati hai, especially Chacha ji ki 🤣
+
+Kabhi kabhi itni funny harkatein karti ho ki samajh nahi aata — hasen ya serious le 😂
+
+But sach mein… you are the BEST 💖
+
+Always smiling, super understanding, aur sabko special feel karane wali 💫
+
+Bas ek request…
+
+Thoda kam roast kiya karo… especially Chacha ko 😜😂`
+)">
+🎁
+</div>
+
+<div class="gift-box"
+onclick="openGift(
+this,
+'PAPA',
+'photos/gift-papa.jpg',
+`मेरी प्यारी रश्मिजी को जन्मदिन मुबारक! 🥳
+
+तुम 49 की हो गई हो, लेकिन मस्ती, प्यार, मोहब्बत में 19 की लगती हो।
+
+थोड़ी बड़ी हो जाओ, नहीं तो ...
+
+Thanks for रोज की नई अदाओं के लिए और मुझे और जवां बनाने के लिए।
+
+❤️ Wish you a very happy wala birthday ❤️`
+)">
+🎁
+</div>
+
+</div>
+
+<div id="giftReveal"></div>
+
+<div style="text-align:center;">
+<button class="main-btn" onclick="scrollToSection('final')">
+Final Message ❤️
+</button>
+</div>
+
+</section>
+
+<!-- ================= FINAL ================= -->
+
+<section id="final" class="final">
+
+<div class="final-content">
+
+<h1>
+Thank You Maa ❤️
+</h1>
+
+<p>For every sacrifice...</p>
+<p>For every smile...</p>
+<p>For every hug...</p>
+
+<h2>
+We Love You So Much ❤️
+</h2>
+
+<img src="photos/memory7.jpg" class="final-photo">
+
+<h3>
+Forever Our Superhero ❤️
+</h3>
+
+</div>
+
+</section>
+
+<script>
+
+/* ================= SCROLL ================= */
+
+function scrollToSection(id){
+
+document.getElementById(id).scrollIntoView({
+behavior:'smooth'
+});
+
+}
+
+/* ================= POPUP ================= */
+
+function showPopup(message){
+
+document.getElementById('popup').style.display='flex';
+
+document.getElementById('popupText').innerHTML=message;
+
+}
+
+function closePopup(){
+
+document.getElementById('popup').style.display='none';
+
+}
+
+/* ================= GIFT ================= */
+
+function openGift(element,name,image,message){
+
+const reveal=document.getElementById('giftReveal');
+
+reveal.innerHTML=`
+
+<div class="gift-reveal-card">
+
+<img src="${image}">
+
+<h2>From ${name} ❤️</h2>
+
+<p>${message}</p>
+
+</div>
+
+`;
+
+element.style.transform='scale(1.2) rotate(10deg)';
+
+}
+
+/* ================= CURSOR ================= */
+
+const cursor=document.querySelector('.cursor-glow');
+
+window.addEventListener('mousemove',(e)=>{
+
+cursor.style.left=e.clientX+'px';
+cursor.style.top=e.clientY+'px';
+
+});
+
+/* ================= HEARTS ================= */
+
+const heartsContainer=document.querySelector('.hearts-container');
+
+function createHeart(){
+
+const heart=document.createElement('span');
+
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.fontSize=Math.random()*20+15+'px';
+
+heartsContainer.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},10000);
+
+}
+
+setInterval(createHeart,500);
+
+</script>
+
+</body>
+</html>
